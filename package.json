@@ -13,7 +13,6 @@
   },
   "license": "MIT",
   "author": "Andrew Cochran <acochran@planning.nyc.gov>",
-  "type": "commonjs",
   "main": "gulpfile.babel.js",
   "files": [
     "dist"
