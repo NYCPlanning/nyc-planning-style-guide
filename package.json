@@ -36,7 +36,7 @@
     "babel-loader": "^8.0.4",
     "browser-sync": "^2.10.0",
     "gulp": "^4.0.2",
-    "gulp-babel": "^8.0.0",
+    "gulp-babel": "^8.1.0",
     "gulp-cli": "^2.2.0",
     "gulp-concat": "^2.6.1",
     "gulp-extname": "^0.2.2",
@@ -50,14 +50,14 @@
     "js-yaml": "^3.13.1",
     "panini": "^1.7.2",
     "rimraf": "^2.6.3",
-    "sass": "^1.98.0",
+    "sass": "^1.103.1",
     "style-sherpa": "^1.0.2",
     "vinyl-named": "^1.1.0",
-    "webpack": "^5.105.4",
+    "webpack": "^5.110.0",
     "webpack-stream": "^7.0.0",
     "yargs": "^12.0.2"
   },
   "engines": {
-    "node": "20.20.1"
+    "node": "26.0.0"
   }
 }
