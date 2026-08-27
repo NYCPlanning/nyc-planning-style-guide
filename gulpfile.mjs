@@ -14,14 +14,17 @@ import webpack       from 'webpack';
 import named         from 'vinyl-named';
 import autoprefixer  from 'autoprefixer';
 import dartSass      from 'sass';
+import imagemin, { mozjpeg }      from 'gulp-imagemin';
 
 // Load all Gulp plugins into one variable
 const $ = plugins({
+  config: process.cwd() + '/package.json',
   postRequireTransforms: {
     sass: function(sass) {
       return sass(dartSass);
     }
-  }
+  },
+  pattern: ['gulp-*', 'gulp.*', '@*/gulp{-,.}*', '^(?!gulp-imagemin$).*$']
 });;
 
 // Check for --production flag
@@ -142,8 +145,8 @@ function javascript() {
 // In production, the images are compressed
 function images() {
   return gulp.src('src/assets/img/**/*')
-    .pipe($.if(PRODUCTION, $.imagemin([
-      $.imagemin.jpegtran({ progressive: true }),
+    .pipe($.if(PRODUCTION, imagemin([
+     mozjpeg({ progressive: true }),
     ])))
     .pipe(gulp.dest(PATHS.dist + '/assets/img'));
 }
