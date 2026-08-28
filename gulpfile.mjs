@@ -1,27 +1,30 @@
 'use strict';
 
-import plugins       from 'gulp-load-plugins';
-import yargs         from 'yargs';
-import browser       from 'browser-sync';
-import gulp          from 'gulp';
-import panini        from 'panini';
-import rimraf        from 'rimraf';
-import sherpa        from 'style-sherpa';
-import yaml          from 'js-yaml';
-import fs            from 'fs';
+import plugins from 'gulp-load-plugins';
+import yargs from 'yargs';
+import browser from 'browser-sync';
+import gulp from 'gulp';
+import panini from 'panini';
+import rimraf from 'rimraf';
+import sherpa from 'style-sherpa';
+import yaml from 'js-yaml';
+import fs from 'fs';
 import webpackStream from 'webpack-stream';
-import webpack       from 'webpack';
-import named         from 'vinyl-named';
-import autoprefixer  from 'autoprefixer';
-import dartSass      from 'sass';
+import webpack from 'webpack';
+import named from 'vinyl-named';
+import autoprefixer from 'autoprefixer';
+import dartSass from 'sass';
+import imagemin, { mozjpeg } from 'gulp-imagemin';
 
 // Load all Gulp plugins into one variable
 const $ = plugins({
+  config: process.cwd() + '/package.json',
   postRequireTransforms: {
     sass: function(sass) {
       return sass(dartSass);
     }
-  }
+  },
+  pattern: ['gulp-*', 'gulp.*', '@*/gulp{-,.}*', '^(?!gulp-imagemin$).*$']
 });;
 
 // Check for --production flag
@@ -96,7 +99,7 @@ function sass() {
   return gulp.src('src/assets/scss/nyc-planning.scss')
     .pipe($.sourcemaps.init())
     .pipe($.sass({
-      includePaths: PATHS.sass
+      loadPaths: PATHS.sass
     })
       .on('error', $.sass.logError))
     .pipe($.postcss(postCssPlugins))
@@ -142,8 +145,8 @@ function javascript() {
 // In production, the images are compressed
 function images() {
   return gulp.src('src/assets/img/**/*')
-    .pipe($.if(PRODUCTION, $.imagemin([
-      $.imagemin.jpegtran({ progressive: true }),
+    .pipe($.if(PRODUCTION, imagemin([
+     mozjpeg({ progressive: true }),
     ])))
     .pipe(gulp.dest(PATHS.dist + '/assets/img'));
 }
