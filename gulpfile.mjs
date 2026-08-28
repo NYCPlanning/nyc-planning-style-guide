@@ -96,10 +96,11 @@ function sass() {
     autoprefixer({ overrideBrowserslist: COMPATIBILITY }),
   ].filter(Boolean);
 
+  console.log("path.sass: ", PATHS.sass);
   return gulp.src('src/assets/scss/nyc-planning.scss')
     .pipe($.sourcemaps.init())
     .pipe($.sass({
-      includePaths: PATHS.sass
+      loadPaths: PATHS.sass
     })
       .on('error', $.sass.logError))
     .pipe($.postcss(postCssPlugins))
